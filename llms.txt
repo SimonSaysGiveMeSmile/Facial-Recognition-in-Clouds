@@ -1,0 +1,19 @@
+# Facial Recognition in Clouds (FRC)
+
+> Facial Recognition in Clouds is a Python face-authentication system built as a university fourth-year project. Users register and log in with their face: a command-line client captures a webcam photo with OpenCV and sends it to a group of replicated servers that use the face_recognition (dlib) library to encode and compare faces. The servers join a UDP multicast group, elect a leader (highest process ID wins) and detect leader failure with pings; only the leader serves requests, each in its own thread. Login succeeds at 95% match confidence or higher.
+
+- Stack: Python 3, sockets (UDP multicast + TCP), threading, face_recognition / dlib, OpenCV, NumPy; HTML/JavaScript web interface prototype; Android (Java) sign-up screen
+- Run: `pip install face_recognition opencv-python numpy`, `mkdir images`, `python Server.py`, then `python Client.py`
+- No live demo; no license file
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/README.md): how it works, setup and file layout
+- [Server](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/Server.py): leader election, picture request over TCP, face encoding and comparison
+- [Client](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/Client.py): register / login prompt, webcam capture, multicast requests
+
+## Optional
+
+- [UDP server variant](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/Server-UDP.py)
+- [Android sign-up activity](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/Application.js): Java source despite the .js extension
+- [Socket examples](https://github.com/SimonSaysGiveMeSmile/Facial-Recognition-in-Clouds/blob/main/Example.py)
